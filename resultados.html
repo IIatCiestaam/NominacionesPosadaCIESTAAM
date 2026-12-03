@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Resultados CIESTAAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: pantalla de organizador, clave arriba y ranking con barras debajo. */
+  --pine: #0e2822;
+  --pine-2: #153b32;
+  --pine-3: #25604f;
+  --snow: #f6f1e7;
+  --muted: #b8c9c0;
+  --red: #c6283c;
+  --red-2: #a01c2f;
+  --gold: #f0c24b;
+  --display: "Mountains of Christmas", Georgia, serif;
+  --body: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: radial-gradient(1000px 500px at 80% -10%, #1b4a3d 0%, transparent 60%), var(--pine); color: var(--snow); font-family: var(--body); font-size: 17px; line-height: 1.5; min-height: 100%; }
+.lights {
+  height: 16px;
+  background:
+    radial-gradient(circle at 8px 9px, var(--red) 4.5px, transparent 5.5px) 0 0 / 72px 16px repeat-x,
+    radial-gradient(circle at 8px 9px, var(--gold) 4.5px, transparent 5.5px) 24px 0 / 72px 16px repeat-x,
+    radial-gradient(circle at 8px 9px, #58c08f 4.5px, transparent 5.5px) 48px 0 / 72px 16px repeat-x,
+    linear-gradient(#071512, #071512) 0 2px / 100% 2px no-repeat;
+}
+.wrap { width: min(860px, 100% - 32px); margin-inline: auto; padding-bottom: 48px; }
+h1 { font-family: var(--display); font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.05; margin: 28px 0 6px; }
+.lede { color: var(--muted); margin: 0 0 22px; }
+.panel { background: var(--pine-2); border: 1px solid var(--pine-3); border-radius: 16px; padding: 18px 20px; margin-bottom: 18px; }
+label { display: block; font-weight: 700; margin-bottom: 8px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+input[type="password"] { flex: 1 1 220px; min-width: 0; font: inherit; color: #1c2824; background: #fff; border: 1.5px solid #cfc6ae; border-radius: 10px; padding: 11px 13px; }
+input:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+button { font: inherit; font-weight: 700; cursor: pointer; background: var(--red); color: #fff; border: 0; border-radius: 12px; padding: 11px 22px; }
+button.ghost { background: transparent; border: 2px solid var(--muted); color: var(--snow); }
+button:disabled { opacity: .6; cursor: default; }
+.msg { margin: 10px 0 0; min-height: 1.4em; }
+.msg.bad { color: #ff9aa7; }
+.stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.stat { background: var(--pine-2); border: 1px solid var(--pine-3); border-radius: 999px; padding: 6px 16px; font-variant-numeric: tabular-nums; }
+.stat b { color: var(--gold); }
+.rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.item { background: var(--pine-2); border: 1px solid var(--pine-3); border-radius: 14px; padding: 14px 16px; }
+.head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pos { font-family: var(--display); font-size: 1.6rem; color: var(--gold); min-width: 2ch; }
+.name { font-weight: 700; font-size: 1.1rem; overflow-wrap: anywhere; }
+.pill { background: var(--gold); color: #1c2824; font-size: .72rem; font-weight: 700; letter-spacing: .06em; border-radius: 999px; padding: 2px 9px; }
+.votes { margin-left: auto; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar { height: 10px; background: #0b1f1a; border-radius: 999px; overflow: hidden; margin: 10px 0 8px; }
+.bar > i { display: block; height: 100%; background: linear-gradient(90deg, #58c08f, var(--gold)); border-radius: 999px; }
+.desc { margin: 0 0 4px; color: #d3e0d8; overflow-wrap: anywhere; }
+.by, .who { margin: 0; color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
+.empty { color: var(--muted); font-style: italic; }
+.award { background: var(--pine-2); border: 1px solid var(--pine-3); border-radius: 16px; padding: 16px 18px 18px; margin-bottom: 18px; }
+.award h2 { font-family: var(--display); font-size: 1.7rem; margin: 0 0 12px; color: var(--gold); line-height: 1.1; }
+.award.royal { background: linear-gradient(145deg, #2d2409, #413109 45%, #261e08); border: 2px solid var(--gold); box-shadow: 0 0 30px rgba(240, 194, 75, .2); }
+.award.royal h2 { color: #ffe9a3; font-size: 2rem; }
+.award .item { background: rgba(0, 0, 0, .18); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.upd { color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<div class="lights" aria-hidden="true"></div>
+<div class="wrap">
+  <h1>Resultados de la posada</h1>
+  <p class="lede">Solo para organizadores. Sin la clave no se ve nada.</p>
+
+  <section class="panel" id="gate">
+    <form id="kf">
+      <label for="key">Clave de organizador</label>
+      <div class="row">
+        <input type="password" id="key" autocomplete="current-password" placeholder="La que pusiste en RESULTS_KEY">
+        <button type="submit" id="go">Ver resultados</button>
+      </div>
+      <p class="msg" id="gmsg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="view" hidden>
+    <div class="top">
+      <div class="stats" aria-live="polite">
+        <span class="stat"><b id="sPart">0</b> participantes</span>
+        <span class="stat"><b id="sVotes">0</b> votos</span>
+        <span class="stat"><b id="sCands">0</b> candidatos</span>
+      </div>
+      <div class="row">
+        <button type="button" class="ghost" id="reload">Actualizar</button>
+        <button type="button" class="ghost" id="logout">Salir</button>
+      </div>
+    </div>
+    <p class="upd" id="upd"></p>
+    <div id="awards"></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  /* Misma URL que en index.html. */
+  var API_URL = "https://script.google.com/macros/s/AKfycbxwcQQKk01hZhFtzNn3LYdtzp0cbM7Uk45sdYxd3otKF1BJ6W4cakBCLA0zDDZF-Stu/exec";
+
+  function $(s) { return document.querySelector(s); }
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+  var key = "";
+  try { key = sessionStorage.getItem("ciestaam-key") || ""; } catch (e) {}
+  var timer = null;
+
+  async function load() {
+    var res;
+    try {
+      var r = await fetch(API_URL + "?" + new URLSearchParams({ action: "resultados", key: key }).toString());
+      res = await r.json();
+    } catch (e) {
+      return { ok: false, error: "red" };
+    }
+    return res;
+  }
+
+  var AWARDS = [
+    { id: "outlier", name: "Outlier de la Puntualidad" },
+    { id: "inversion", name: "La Inversión a Largo Plazo" },
+    { id: "costo", name: "El Costo Hundido" },
+    { id: "marco", name: "El Marco Teórico" },
+    { id: "pista", name: "Rey / Reina de la Pista" },
+    { id: "rey", name: "Rey CIESTAAM", royal: true },
+    { id: "reina", name: "Reina CIESTAAM", royal: true }
+  ];
+
+  function awardBlock(a, list) {
+    var sec = el("section", "award" + (a.royal ? " royal" : ""));
+    var h = el("h2", null, (a.royal ? "\u265B " : "") + a.name);
+    sec.append(h);
+    if (!list.length) { sec.append(el("p", "empty", "Sin nominados todavía.")); return sec; }
+    var max = list.reduce(function (m, c) { return Math.max(m, c.votos); }, 0) || 1;
+    var ol = el("ol", "rank");
+    list.forEach(function (c, i) {
+      var li = el("li", "item");
+      var head = el("div", "head");
+      head.append(el("span", "pos", String(i + 1)), el("span", "name", c.nombre), el("span", "pill", c.programa || ""),
+        el("span", "votes", c.votos === 1 ? "1 voto" : c.votos + " votos"));
+      li.append(head);
+      var bar = el("div", "bar");
+      var fill = document.createElement("i");
+      fill.style.width = Math.round(c.votos / max * 100) + "%";
+      bar.append(fill);
+      li.append(bar);
+      if (c.por) li.append(el("p", "by", "Nominado por " + c.por));
+      if (c.votantes && c.votantes.length) {
+        li.append(el("p", "who", "Votaron: " + c.votantes.map(function (v) { return v.nombre + (v.prog ? " (" + v.prog + ")" : ""); }).join(", ")));
+      }
+      ol.append(li);
+    });
+    sec.append(ol);
+    return sec;
+  }
+
+  function render(res) {
+    $("#sPart").textContent = res.participantes || 0;
+    $("#sVotes").textContent = res.totalVotos || 0;
+    var all = res.candidatos || [];
+    $("#sCands").textContent = all.length;
+    var box = $("#awards");
+    box.textContent = "";
+    AWARDS.forEach(function (a) {
+      var list = all.filter(function (c) { return c.premio === a.id; });
+      box.append(awardBlock(a, list));
+    });
+    $("#upd").textContent = "Actualizado a las " + new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" }) + ". Se refresca solo cada 30 segundos.";
+  }
+
+  async function show() {
+    var go = $("#go"), msg = $("#gmsg");
+    go.disabled = true; msg.textContent = "Consultando…"; msg.className = "msg";
+    var res = await load();
+    go.disabled = false;
+    if (res && res.ok) {
+      try { sessionStorage.setItem("ciestaam-key", key); } catch (e) {}
+      msg.textContent = "";
+      $("#gate").hidden = true;
+      $("#view").hidden = false;
+      render(res);
+      clearInterval(timer);
+      timer = setInterval(async function () {
+        if (document.hidden) return;
+        var r = await load();
+        if (r && r.ok) render(r);
+      }, 30000);
+    } else {
+      key = "";
+      try { sessionStorage.removeItem("ciestaam-key"); } catch (e) {}
+      msg.className = "msg bad";
+      msg.textContent = res && res.error === "clave" ? "Esa clave no coincide." : "No se pudo conectar con la base. Revisa la URL del script y tu conexión.";
+    }
+  }
+
+  $("#kf").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    key = $("#key").value;
+    if (!key) { $("#gmsg").className = "msg bad"; $("#gmsg").textContent = "Escribe la clave."; return; }
+    show();
+  });
+  $("#reload").addEventListener("click", async function () {
+    var r = await load();
+    if (r && r.ok) render(r);
+  });
+  $("#logout").addEventListener("click", function () {
+    key = "";
+    try { sessionStorage.removeItem("ciestaam-key"); } catch (e) {}
+    clearInterval(timer);
+    $("#key").value = "";
+    $("#view").hidden = true;
+    $("#gate").hidden = false;
+  });
+
+  if (API_URL.indexOf("script.google.com") < 0) {
+    $("#gmsg").className = "msg bad";
+    $("#gmsg").textContent = "Falta pegar la URL del script en este archivo (ver README).";
+  } else if (key) {
+    show();
+  }
+})();
+</script>
+</body>
+</html>
